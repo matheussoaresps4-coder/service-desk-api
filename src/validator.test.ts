@@ -20,4 +20,31 @@ describe('Suíte de Testes - Validador de Chamados (Service Desk)', () => {
             validarChamado("   ");
         }).toThrow("O título do chamado não pode ser vazio.");
     });
+
+    test('Deve lançar erro se o título tiver menos de 5 caracteres', () => {
+        expect(() => {
+            validarChamado("Erro");
+        }).toThrow("O título deve possuir no mínimo 5 caracteres.");
+    });
+
+    test('Deve lançar erro se o título tiver mais de 100 caracteres', () => {
+        const titulo = "A".repeat(101);
+
+        expect(() => {
+            validarChamado(titulo);
+        }).toThrow("O título deve possuir no máximo 100 caracteres.");
+    });
+
+    test('Deve aceitar título com exatamente 5 caracteres', () => {
+        const resultado = validarChamado("Teste");
+        expect(resultado).toBe(true);
+    });
+
+    test('Deve aceitar título com exatamente 100 caracteres', () => {
+        const titulo = "A".repeat(100);
+
+        const resultado = validarChamado(titulo);
+
+        expect(resultado).toBe(true);
+    });
 });
